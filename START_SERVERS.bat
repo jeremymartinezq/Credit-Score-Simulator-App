@@ -11,12 +11,12 @@ echo.
 cd /d "%~dp0"
 
 echo [1/2] Starting Backend Server (FastAPI)...
-start "BACKEND SERVER - Port 8000" cmd /k "cd backend && set SECRET_KEY=dev-secret-key-12345678 && echo. && echo ======================================== && echo    BACKEND SERVER STARTING... && echo    URL: http://127.0.0.1:8000 && echo    API Docs: http://127.0.0.1:8000/docs && echo ======================================== && echo. && python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000"
+start "BACKEND SERVER - Port 8000" cmd /k "cd /d "%~dp0backend" && set SECRET_KEY=dev-secret-key-12345678 && echo. && echo ======================================== && echo    BACKEND SERVER STARTING... && echo    URL: http://127.0.0.1:8000 && echo    API Docs: http://127.0.0.1:8000/docs && echo ======================================== && echo. && python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000"
 
 timeout /t 3 /nobreak >nul
 
 echo [2/2] Starting Frontend Server (React + Vite)...
-start "FRONTEND SERVER - Port 5173" cmd /k "cd frontend && echo. && echo ======================================== && echo    FRONTEND SERVER STARTING... && echo    URL: http://localhost:5173 && echo ======================================== && echo. && npm run dev"
+start "FRONTEND SERVER - Port 5173" cmd /k "cd /d "%~dp0frontend" && echo. && echo ======================================== && echo    FRONTEND SERVER STARTING... && echo    URL: http://localhost:5173 && echo ======================================== && echo. && npm run dev"
 
 timeout /t 2 /nobreak >nul
 

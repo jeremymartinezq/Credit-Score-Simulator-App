@@ -18,22 +18,25 @@ load_dotenv()
 # Create database tables
 Base.metadata.create_all(bind=engine)
 
-# Initialize FastAPI app
+# Initialize FastAPI app with middleware
 app = FastAPI(
     title="Smart Credit Score Simulator API",
     description="Backend API for credit score simulation and financial education",
     version="1.0.0",
     docs_url="/docs",
-    redoc_url="/redoc"
+    redoc_url="/redoc",
 )
 
-# Configure CORS
+# CORS configuration - must be added immediately after app creation
 origins = [
-    "http://localhost:5173",  # Vite default port
-    "http://localhost:3000",  # Common React port
+    "http://localhost",
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:3000",
+    "http://127.0.0.1",
     "http://127.0.0.1:5173",
+    "http://127.0.0.1:5174",
     "http://127.0.0.1:3000",
-    # Add production URLs here
 ]
 
 app.add_middleware(
@@ -75,4 +78,3 @@ if __name__ == "__main__":
         port=8000,
         reload=True
     )
-

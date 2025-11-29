@@ -26,16 +26,16 @@ import { Play, RotateCcw, Book, GitCompare, Share2, FileDown } from 'lucide-reac
 
 const Dashboard = () => {
   const {
-    currentScore,
+    currentScore = 700,
     result,
     isSimulating,
     error,
     runSimulation,
     resetParameters,
-    utilization,
-    paymentHistory,
-    accountAge,
-    inquiries,
+    utilization = 30,
+    paymentHistory = 95,
+    accountAge = 36,
+    inquiries = 1,
   } = useSimulationStore();
   
   const {
